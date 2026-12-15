@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>Spot the difference &middot; three hand-drawn scenes</p>
+      </div>
+    </div>
+    <nav id="level-tabs" aria-label="Choose a scene">
+      <button type="button" data-level="0" class="tab">1 Harbor Dawn<em>Easy &middot; 7</em></button>
+      <button type="button" data-level="1" class="tab">2 Night Market<em>Medium &middot; 9</em></button>
+      <button type="button" data-level="2" class="tab">3 Observatory Garden<em>Hard &middot; 11</em></button>
+    </nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card remaining-card">
+      <span class="hud-label">Differences remaining</span>
+      <strong id="remaining-count">7</strong>
+      <span id="remaining-note">still hiding in the pair</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Found</span>
+      <strong id="found-count">0 / 7</strong>
+      <div id="progress-dots" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <strong id="score-value">0</strong>
+      <span id="combo-note">find one to start a combo</span>
+    </div>
+    <div class="hud-card time-card">
+      <span class="hud-label">Time left</span>
+      <strong id="time-value">3:00</strong>
+      <div id="time-track"><div id="time-fill"></div></div>
+    </div>
+    <div class="hud-actions">
+      <button type="button" id="hint-button">Hint <span id="hint-count">3</span></button>
+      <button type="button" id="restart-button">Restart</button>
+      <button type="button" id="sound-button" aria-pressed="true">Sound on</button>
+    </div>
+  </section>
+
+  <p id="message" role="status">Two pictures, almost twins. Click a difference on either picture.</p>
+
+  <section id="panels">
+    <figure class="panel-wrap">
+      <figcaption><span>Original</span><span class="panel-tag">click here</span></figcaption>
+      <canvas id="panel-left" width="600" height="450" tabindex="0" aria-label="Original picture. Use arrow keys to move the ring and Enter to mark a difference."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <figcaption><span>Altered twin</span><span class="panel-tag">or click here</span></figcaption>
+      <canvas id="panel-right" width="600" height="450" tabindex="0" aria-label="Altered picture. Use arrow keys to move the ring and Enter to mark a difference."></canvas>
+    </figure>
+  </section>
+
+  <footer id="helpbar">
+    <span><b>Mouse</b> click either picture</span>
+    <span><b>Arrows</b> move the ring</span>
+    <span><b>Enter</b> mark</span>
+    <span><b>H</b> hint</span>
+    <span><b>1 2 3</b> scene</span>
+    <span><b>R</b> restart</span>
+    <span class="warn">A wrong click costs 5 seconds.</span>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <p id="overlay-kicker">Scene complete</p>
+      <h2 id="overlay-title">Every lantern found</h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-stats"></div>
+      <div id="overlay-buttons">
+        <button type="button" id="next-button">Next scene</button>
+        <button type="button" id="again-button">Play again</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
